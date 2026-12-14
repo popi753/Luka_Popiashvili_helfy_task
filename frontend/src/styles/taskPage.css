@@ -1,0 +1,136 @@
+.task-detail {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.task-detail_back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.task-detail_back:hover {
+  color: var(--accent);
+}
+
+.task-detail_back span {
+  font-size: 20px;
+}
+
+.task-detail_message {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.task-detail_card {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg) 94%, var(--accent) 6%);
+  box-shadow: 0 18px 50px rgba(30, 20, 45, 0.08);
+}
+
+.task-detail_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.task-detail_eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.task-detail_badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.task-card_status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-card_status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.task-card_status.is-complete {
+  color: #15803d;
+  border-color: rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+.task-card_status.is-complete .task-card_status-dot {
+  background: #22c55e;
+}
+
+.task-detail-title {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.task-detail_description {
+  max-width: 62ch;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-detail_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 40px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.task-detail_meta div {
+  min-width: 100px;
+}
+
+.task-detail_meta dt {
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.task-detail_meta dd {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 14px;
+  font-weight: 650;
+}

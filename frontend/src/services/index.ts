@@ -31,6 +31,13 @@ export async function indexTaskApi({ uri, method, body }: indexTasksApiProps) {
   }
 }
 
+export async function getTask(id: string): Promise<{task : Task}> {
+  if (!id) {
+    throw new Error("Task ID is required");
+  }
+  return indexTaskApi({ uri: `/tasks/${id}` });
+}
+
 export async function getTasks(): Promise<{tasks: Task[]}> {
   return indexTaskApi({ uri: "/tasks" });
 }

@@ -56,6 +56,14 @@ const db = [
     { id: 50, title: "Plan sprint", description: "Define tickets and goals for next sprint", completed: false, createdAt: new Date(), priority: "medium" },
 ]
 
+taskRouter.get("/tasks/:id", (req, res) => {
+    if (isNaN(req.params.id)) {
+        return res.status(400).json({ error: { message: "Invalid task ID" } });
+    }
+    const task = db.find((task) => task.id === parseInt(req.params.id))
+    res.status(200).json({ task: task });
+});
+
 // GET /api/tasks - Get all tasks
 taskRouter.get("/tasks", (req, res) => {
     res.status(200).json({ tasks: db });

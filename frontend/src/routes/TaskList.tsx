@@ -18,17 +18,17 @@ export default function TaskList() {
   const [filter, setFilter] = useState<TaskFilter>("all");
 
   const completedCount = useMemo(() => {
-    return data?.tasks.filter((task) => task.completed).length;
+    return data?.tasks?.filter((task) => task.completed).length;
   }, [data]);
 
   const pendingCount = useMemo(() => {
-    if (data?.tasks.length && completedCount) {
+    if (data?.tasks?.length && completedCount) {
       return data?.tasks?.length - completedCount;
     }
-  }, [completedCount, data?.tasks.length]);
+  }, [completedCount, data?.tasks?.length]);
 
   const visibleTasks = useMemo(() => {
-    return data?.tasks.filter((task) => {
+    return data?.tasks?.filter((task) => {
       if (filter === "completed") {
         return task.completed;
       }
@@ -50,7 +50,7 @@ export default function TaskList() {
           <div className="task-results_actions">
             {status === "success" && (
               <span className="task-results_count">
-                Showing {data?.tasks.length} of {data?.tasks?.length}
+                Showing {data?.tasks?.length} of {data?.tasks?.length}
               </span>
             )}
           </div>
@@ -64,7 +64,7 @@ export default function TaskList() {
 
         {isLoading && <div className="task-flex">loading ...</div>}
 
-        {status === "success" && data.tasks.length > 0 && (
+        {status === "success" && data?.tasks?.length > 0 && (
           <div
             className="task-filters"
           >
