@@ -64,29 +64,14 @@ export default function TaskList() {
 
         {isLoading && <div className="task-flex">loading ...</div>}
 
-        {status === "success" && data?.tasks?.length > 0 && (
-          <div
-            className="task-filters"
-          >
-            <FilterButton
-              label="All"
-              count={data.tasks.length}
-              active={filter === "all"}
-              onClick={() => setFilter("all")}
-            />
-            <FilterButton
-              label="Completed"
-              count={completedCount ?? NaN}
-              active={filter === "completed"}
-              onClick={() => setFilter("completed")}
-            />
-            <FilterButton
-              label="Pending"
-              count={pendingCount ?? NaN}
-              active={filter === "pending"}
-              onClick={() => setFilter("pending")}
-            />
-          </div>
+        {status === "success" && data?.tasks && data.tasks.length > 0 && (
+          <FilterTab
+            filter={filter}
+            setFilter={setFilter}
+            allCount={data.tasks.length}
+            completedCount={completedCount ?? 0}
+            pendingCount={pendingCount ?? 0}
+          />
         )}
 
         {status === "success" &&

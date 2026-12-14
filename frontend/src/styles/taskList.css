@@ -28,9 +28,10 @@
 
 .task-results_actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .task-results_count {

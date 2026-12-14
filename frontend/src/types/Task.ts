@@ -3,8 +3,11 @@ export type TaskPriority = "low" | "medium" | "high";
 export type Task = {
   id: string;
   title: string;
-  description?: string;
+  description: string;
   completed: boolean;
-  priority?: TaskPriority;
+  priority: TaskPriority;
 };
+
+
+export type TaskFilter = "all" | "completed" | "pending";
 
