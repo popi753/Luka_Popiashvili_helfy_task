@@ -1,4 +1,4 @@
-import type { Task, TaskPriority } from "../types/Task";
+import type { Task, TaskFilter, TaskPriority } from "../types/Task";
 
 type indexTasksApiProps = {
   uri: string;
@@ -36,8 +36,37 @@ export async function getTask(id: string): Promise<{ task: Task }> {
   return indexTaskApi({ uri: `/tasks/${id}` });
 }
 
-export async function getTasks(): Promise<{ tasks: Task[] }> {
-  return indexTaskApi({ uri: "/tasks" });
+export type GetTasksParams = {
+  page?: number;
+  limit?: number;
+  filter?: TaskFilter;
+};
+
+export type GetTasksResponse = {
+  tasks: Task[];
+  page?: number;
+  limit?: number;
+  total?: number;
+  hasMore?: boolean;
+  nextPage?: number | null;
+  counts?: {
+    all: number;
+    completed: number;
+    pending: number;
+  };
+};
+
+export async function getTasks({
+  page = 1,
+  limit = 10,
+  filter = "all",
+}: GetTasksParams = {}): Promise<GetTasksResponse> {
+  const searchParams = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+    filter,
+  });
+  return indexTaskApi({ uri: `/tasks?${searchParams.toString()}` });
 }
 
 export async function deleteTask(id: string): Promise<void> {

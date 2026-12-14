@@ -64,9 +64,42 @@ taskRouter.get("/tasks/:id", (req, res) => {
     res.status(200).json({ task: task });
 });
 
-// GET /api/tasks - Get all tasks
+// GET /api/tasks - Get all tasks (supports optional pagination and filtering)
 taskRouter.get("/tasks", (req, res) => {
-    res.status(200).json({ tasks: db });
+    const { page, limit, filter } = req.query;
+
+    const counts = {
+        all: db.length,
+        completed: db.filter((task) => task.completed).length,
+        pending: db.filter((task) => !task.completed).length,
+    };
+
+    const filteredTasks =
+        filter === "completed"
+            ? db.filter((task) => task.completed)
+            : filter === "pending"
+                ? db.filter((task) => !task.completed)
+                : db;
+
+    if (page === undefined && limit === undefined) {
+        return res.status(200).json({ tasks: filteredTasks, counts });
+    }
+
+    const parsedPage = Math.max(1, parseInt(page, 10) || 1);
+    const parsedLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
+    const startIndex = (parsedPage - 1) * parsedLimit;
+    const paginatedTasks = filteredTasks.slice(startIndex, startIndex + parsedLimit);
+    const hasMore = startIndex + parsedLimit < filteredTasks.length;
+
+    return res.status(200).json({
+        tasks: paginatedTasks,
+        page: parsedPage,
+        limit: parsedLimit,
+        total: filteredTasks.length,
+        hasMore,
+        nextPage: hasMore ? parsedPage + 1 : null,
+        counts,
+    });
 });
 
 // ● PUT /api/tasks/:id - Update a task

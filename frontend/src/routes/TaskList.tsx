@@ -8,7 +8,6 @@ import "../styles/taskList.css";
 
 export default function TaskList() {
   const {
-    data,
     isLoading,
     error,
     status,
@@ -20,9 +19,18 @@ export default function TaskList() {
     handleCreateTask,
     isCreating,
     createError,
+    allCount,
+    totalCount,
     completedCount,
     pendingCount,
     visibleTasks,
+    carouselRef,
+    loadMoreRef,
+    hasNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+    scrollCarousel,
   } = useTaskList();
 
   return (
@@ -36,7 +44,7 @@ export default function TaskList() {
           <div className="task-results_actions">
             {status === "success" && (
               <span className="task-results_count">
-                Showing {data?.tasks?.length} of {data?.tasks?.length}
+                Showing {visibleTasks.length} of {totalCount}
               </span>
             )}
 
@@ -58,24 +66,85 @@ export default function TaskList() {
 
         {isLoading && <div className="task-flex">loading ...</div>}
 
-        {status === "success" && data?.tasks && data.tasks.length > 0 && (
-          <FilterTab
-            filter={filter}
-            setFilter={setFilter}
-            allCount={data.tasks.length}
-            completedCount={completedCount ?? 0}
-            pendingCount={pendingCount ?? 0}
-          />
+        {status === "success" && allCount > 0 && (
+          <div className="task-filters_row">
+            <FilterTab
+              filter={filter}
+              setFilter={setFilter}
+              allCount={allCount}
+              completedCount={completedCount}
+              pendingCount={pendingCount}
+            />
+
+            {visibleTasks.length > 0 && (
+              <div
+                className="task-carousel_controls"
+                aria-label="Carousel navigation"
+              >
+                <button
+                  type="button"
+                  className="task-carousel_nav"
+                  aria-label="Scroll tasks left"
+                  onClick={() => scrollCarousel("prev")}
+                >
+                  &larr;
+                </button>
+                <button
+                  type="button"
+                  className="task-carousel_nav"
+                  aria-label="Scroll tasks right"
+                  onClick={() => scrollCarousel("next")}
+                >
+                  &rarr;
+                </button>
+              </div>
+            )}
+          </div>
         )}
 
         {status === "success" &&
-          (visibleTasks?.length === 0 ? (
+          (visibleTasks.length === 0 ? (
             <p className="task-empty">No tasks found.</p>
           ) : (
-            <ul className="task-flex">
-              {visibleTasks?.map((task) => (
+            <ul
+              ref={carouselRef}
+              className="task-flex"
+            >
+              {visibleTasks.map((task) => (
                 <TaskCard key={task.id} task={task} />
               ))}
+
+              {(hasNextPage || isFetchingNextPage || isFetchNextPageError) && (
+                <li
+                  ref={loadMoreRef}
+                  className={`task-carousel_sentinel ${
+                    isFetchNextPageError
+                      ? "is-error"
+                      : isFetchingNextPage
+                        ? "is-loading"
+                        : "is-idle"
+                  }`}
+                  role={isFetchingNextPage || isFetchNextPageError ? "status" : undefined}
+                  aria-hidden={
+                    !isFetchingNextPage && !isFetchNextPageError ? true : undefined
+                  }
+                >
+                  {isFetchNextPageError ? (
+                    <>
+                      <span>Could not load more tasks.</span>
+                      <button
+                        type="button"
+                        className="task-carousel_retry"
+                        onClick={() => fetchNextPage()}
+                      >
+                        Retry
+                      </button>
+                    </>
+                  ) : isFetchingNextPage ? (
+                    <span>Loading more…</span>
+                  ) : null}
+                </li>
+              )}
             </ul>
           ))}
       </section>
