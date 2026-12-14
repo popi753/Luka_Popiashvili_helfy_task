@@ -1,15 +1,15 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router";
-import { deleteTask, getTask } from "../services";
+import { deleteTask, getTask, toggleTaskCompletion } from "../services";
 import { useCallback } from "react";
 
 export default function useTaskPage() {
   const { id } = useParams();
-
+  const queryClient = useQueryClient();
   const navigate = useNavigate();
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ["taskList"],
+    queryKey: ["task"],
     queryFn: () => getTask(id ?? ""),
     retry: false,
   });
@@ -28,25 +28,47 @@ export default function useTaskPage() {
     },
   });
 
+  const { mutate: toggleCompletionMutation, isPending: isToggling } =
+    useMutation({
+      mutationFn: () => toggleTaskCompletion(data?.task.id ?? ""),
+      onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ["task"] });
+      },
+      onError: (error) => {
+        console.error("Failed to update task:", error);
+      },
+    });
+
   const handleDelete = useCallback(async () => {
     if (
       !window.confirm(
         `Delete "${data?.task?.title}"? This action cannot be undone.`,
       ) ||
       !data?.task ||
+      isToggling ||
       isDeleting
     ) {
       return;
     }
     deleteTaskMutation();
-  }, [data, isDeleting, deleteTaskMutation]);
+  }, [data, isDeleting, deleteTaskMutation, isToggling]);
+
+  const handleToggleCompletion = async () => {
+    if (!data?.task || isToggling || isDeleting) {
+      return;
+    }
+
+    toggleCompletionMutation();
+  };
 
   return {
-    data,
+    task: data?.task,
     isLoading,
     error,
     deleteError,
     isDeleting,
     handleDelete,
+    isToggling,
+    handleToggleCompletion,
   };
 }

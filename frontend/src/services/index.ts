@@ -49,3 +49,13 @@ export async function deleteTask(id: string): Promise<void> {
     method: "DELETE",
   });
 }
+
+export async function toggleTaskCompletion(id: string): Promise<Task> {
+  if (!id) {
+    throw new Error("Task ID is required");
+  }
+  return indexTaskApi({
+    uri: `/tasks/${encodeURIComponent(id)}/toggle`,
+    method: "PATCH",
+  });
+}

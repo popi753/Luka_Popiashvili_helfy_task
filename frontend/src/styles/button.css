@@ -23,18 +23,34 @@
   background: #fee2e2;
 }
 
+.toggle-btn:focus-visible,
 .delete-btn:focus-visible {
   outline: 2px solid #ef4444;
   outline-offset: 3px;
 }
 
+.toggle-btn:disabled,
 .delete-btn:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: not-allowed;
 }
 
-.delete-btn-error {
-  margin-top: 1.5rem;
-  color: #b91c1c;
-  font-size: 1rem;
+.toggle-btn {
+  border: 1px solid var(--accent);
+  color: #fff;
+  background: var(--accent);
+}
+
+.toggle-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 84%, #000);
+}
+
+.toggle-btn.is-complete {
+  border-color: var(--border);
+  color: var(--text-h);
+  background: var(--bg);
+}
+
+.toggle-btn.is-complete:hover:not(:disabled) {
+  background: var(--code-bg);
 }

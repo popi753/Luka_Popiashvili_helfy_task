@@ -6,7 +6,7 @@ import useTaskPage from "../hooks/useTaskPage";
 import "../styles/taskPage.css";
 
 export default function TaskPage() {
-  const { data, isLoading, error, deleteError, isDeleting, handleDelete } =
+  const { task, isLoading, error, deleteError, isDeleting, handleDelete,isToggling,handleToggleCompletion } =
     useTaskPage();
 
   return (
@@ -25,34 +25,34 @@ export default function TaskPage() {
           <div className="task-error" role="alert">
             An unexpected error occurred. Please try again later.
           </div>
-        ) : data?.task ? (
+        ) : task ? (
           <article className="task-detail_card">
             <header className="task-detail_header">
               <span className="task-detail_eyebrow">TASK DETAILS</span>
               <div className="task-detail_badges">
-                <PriorityBadge priority={data.task.priority} />
+                <PriorityBadge priority={task.priority} />
                 <span
-                  className={`task-card_status${data.task.completed ? " is-complete" : ""}`}
+                  className={`task-card_status${task.completed ? " is-complete" : ""}`}
                 >
                   <span className="task-card_status-dot" />
-                  {data.task.completed ? "Completed" : "In progress"}
+                  {task.completed ? "Completed" : "In progress"}
                 </span>
               </div>
             </header>
 
-            <h1 id="task-detail-title">{data.task.title}</h1>
+            <h1 id="task-detail-title">{task.title}</h1>
             <p className="task-detail_description">
-              {data.task.description || "No description provided."}
+              {task.description || "No description provided."}
             </p>
 
             <dl className="task-detail_meta">
               <div>
                 <dt>Task ID</dt>
-                <dd>#{data.task.id}</dd>
+                <dd>#{task.id}</dd>
               </div>
               <div>
                 <dt>Status</dt>
-                <dd>{data.task.completed ? "Done" : "Pending"}</dd>
+                <dd>{task.completed ? "Done" : "Pending"}</dd>
               </div>
             </dl>
 
@@ -66,10 +66,23 @@ export default function TaskPage() {
               <PrimaryButton
                 className="delete-btn"
                 onClick={handleDelete}
-                disabled={isDeleting}
+                disabled={isDeleting || isToggling}
               >
                 {isDeleting ? "Deleting…" : "Delete task"}
               </PrimaryButton>
+             
+              <PrimaryButton
+                className={`toggle-btn${task.completed ? " is-complete" : ""}`}
+                onClick={handleToggleCompletion}
+                disabled={isToggling || isDeleting}
+              >
+                {isToggling
+                  ? "Updating…"
+                  : task.completed
+                    ? "Mark as incomplete"
+                    : "Mark as completed"}
+              </PrimaryButton>
+             
             </div>
           </article>
         ) : null}
