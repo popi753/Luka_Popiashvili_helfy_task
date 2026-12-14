@@ -10,7 +10,7 @@
   margin: 0 auto;
 }
 
-.task-results__heading {
+.task-results_heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -19,7 +19,7 @@
   text-align: left;
 }
 
-.task-results__eyebrow {
+.task-results_eyebrow {
   margin: 0 0 0.5rem;
   color: var(--accent);
   font-size: 0.75rem;
@@ -33,15 +33,14 @@
   letter-spacing: -0.05em;
 }
 
-
-.task-results__actions {
+.task-results_actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 1.25rem;
 }
 
-.task-results__count {
+.task-results_count {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border);
   color: var(--text);
@@ -69,4 +68,26 @@
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
+}
+
+.task-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 560px) {
+  .task-page {
+    padding-inline: 16px;
+  }
+
+  .task-results_heading {
+    align-items: flex-start;
+  }
+
+  .task-card {
+    min-height: 230px;
+  }
 }
