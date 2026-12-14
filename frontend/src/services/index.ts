@@ -78,3 +78,25 @@ export async function createTask(
     },
   });
 }
+
+export type UpdateTaskPayload = {
+  id: string;
+  title: string;
+  description: string;
+  priority: TaskPriority;
+  completed: boolean;
+};
+
+export async function updateTask({
+  id,
+  ...task
+}: UpdateTaskPayload): Promise<{ data: Task }> {
+  if (!id) {
+    throw new Error("Task ID is required");
+  }
+  return indexTaskApi({
+    uri: `/tasks/${encodeURIComponent(id)}`,
+    method: "PUT",
+    body: task,
+  });
+}

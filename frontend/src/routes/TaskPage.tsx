@@ -1,13 +1,30 @@
 import { Link } from "react-router";
 import PriorityBadge from "../components/PriorityBadge";
 import PrimaryButton from "../components/PrimaryButton";
+import Modal from "../components/Modal";
 import useTaskPage from "../hooks/useTaskPage";
 
 import "../styles/taskPage.css";
 
 export default function TaskPage() {
-  const { task, isLoading, error, deleteError, isDeleting, handleDelete,isToggling,handleToggleCompletion } =
-    useTaskPage();
+  const {
+    task,
+    isLoading,
+    error,
+    deleteError,
+    isDeleting,
+    handleDelete,
+    isToggling,
+    handleToggleCompletion,
+    isEditModalOpen,
+    isUpdating,
+    updateError,
+    handleOpenEditModal,
+    handleCloseEditModal,
+    handleUpdateTask,
+  } = useTaskPage();
+
+  const isBusy = isDeleting || isToggling || isUpdating;
 
   return (
     <main className="task-page">
@@ -66,27 +83,56 @@ export default function TaskPage() {
               <PrimaryButton
                 className="delete-btn"
                 onClick={handleDelete}
-                disabled={isDeleting || isToggling}
+                disabled={isBusy}
               >
                 {isDeleting ? "Deleting…" : "Delete task"}
               </PrimaryButton>
-             
-              <PrimaryButton
-                className={`toggle-btn${task.completed ? " is-complete" : ""}`}
-                onClick={handleToggleCompletion}
-                disabled={isToggling || isDeleting}
-              >
-                {isToggling
-                  ? "Updating…"
-                  : task.completed
-                    ? "Mark as incomplete"
-                    : "Mark as completed"}
-              </PrimaryButton>
-             
+
+              <div className="task-detail_primary-actions">
+                <PrimaryButton
+                  className="edit-btn"
+                  onClick={handleOpenEditModal}
+                  disabled={isBusy}
+                >
+                  Edit task
+                </PrimaryButton>
+
+                <PrimaryButton
+                  className={`toggle-btn${task.completed ? " is-complete" : ""}`}
+                  onClick={handleToggleCompletion}
+                  disabled={isBusy}
+                >
+                  {isToggling
+                    ? "Updating…"
+                    : task.completed
+                      ? "Mark as incomplete"
+                      : "Mark as completed"}
+                </PrimaryButton>
+              </div>
             </div>
           </article>
         ) : null}
       </section>
+
+      {task && (
+        <Modal
+          isOpen={isEditModalOpen}
+          mode="edit"
+          initialValues={{
+            title: task.title,
+            description: task.description,
+            priority: task.priority,
+          }}
+          onClose={handleCloseEditModal}
+          onSubmit={handleUpdateTask}
+          isSubmitting={isUpdating}
+          error={
+            updateError
+              ? "An unexpected error occurred. Please try again later."
+              : null
+          }
+        />
+      )}
     </main>
   );
 }

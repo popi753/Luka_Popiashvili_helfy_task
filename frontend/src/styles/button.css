@@ -29,6 +29,7 @@
   outline-offset: 3px;
 }
 
+.edit-btn:disabled,
 .toggle-btn:disabled,
 .delete-btn:disabled {
   opacity: 0.6;
@@ -53,6 +54,22 @@
 
 .toggle-btn.is-complete:hover:not(:disabled) {
   background: var(--code-bg);
+}
+
+.edit-btn {
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  background: var(--bg);
+}
+
+.edit-btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.edit-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .task-create-trigger {

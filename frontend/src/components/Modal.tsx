@@ -5,6 +5,8 @@ import useModal from "../hooks/useModal";
 
 type ModalProps = {
   isOpen: boolean;
+  mode?: "create" | "edit";
+  initialValues?: Omit<Task, "id" | "completed">;
   onClose: () => void;
   onSubmit: (task: Omit<Task, "id" | "completed">) => void;
   isSubmitting?: boolean;
@@ -13,6 +15,8 @@ type ModalProps = {
 
 export default function Modal({
   isOpen,
+  mode = "create",
+  initialValues,
   onClose,
   onSubmit,
   isSubmitting = false,
@@ -23,14 +27,19 @@ export default function Modal({
     formRef,
     titleInputRef,
     descriptionInputRef,
+    prioritySelectRef,
+    titleId,
     handleSubmit,
     handleBackdropClick,
-  } = useModal(isOpen, onClose, onSubmit, isSubmitting);
+  } = useModal(isOpen, onClose, onSubmit, isSubmitting, initialValues);
+
+  const isEditMode = mode === "edit";
 
   return (
     <dialog
       ref={dialogRef}
       className="task-edit-dialog"
+      aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
         if (!isSubmitting) {
@@ -43,11 +52,14 @@ export default function Modal({
         <header className="task-edit-form_header">
           <div>
             <p className="task-results_eyebrow">YOUR WORKSPACE</p>
-            <h2>Create a task</h2>
+            <h2 id={titleId}>{isEditMode ? "Edit task" : "Create a task"}</h2>
           </div>
           <button
             type="button"
             className="task-edit-form_close"
+            aria-label={
+              isEditMode ? "Close edit task dialog" : "Close create task dialog"
+            }
             onClick={onClose}
             disabled={isSubmitting}
           >
@@ -65,6 +77,9 @@ export default function Modal({
             required
             minLength={3}
             disabled={isSubmitting}
+            onChange={(event) => {
+              event.currentTarget.setCustomValidity("");
+            }}
           />
         </label>
 
@@ -79,12 +94,20 @@ export default function Modal({
             maxLength={100}
             rows={4}
             disabled={isSubmitting}
+            onChange={(event) => {
+              event.currentTarget.setCustomValidity("");
+            }}
           />
         </label>
 
         <label className="task-edit-form_field">
           Priority
-          <select name="priority" defaultValue="medium" disabled={isSubmitting}>
+          <select
+            ref={prioritySelectRef}
+            name="priority"
+            defaultValue="medium"
+            disabled={isSubmitting}
+          >
             <option value="low">Low</option>
             <option value="medium">Medium</option>
             <option value="high">High</option>
@@ -111,7 +134,13 @@ export default function Modal({
             className="task-edit-form_save"
             disabled={isSubmitting}
           >
-            {isSubmitting ? "Creating..." : "Create task"}
+            {isEditMode
+              ? isSubmitting
+                ? "Saving..."
+                : "Save changes"
+              : isSubmitting
+                ? "Creating..."
+                : "Create task"}
           </button>
         </footer>
       </form>
