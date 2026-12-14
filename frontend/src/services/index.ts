@@ -1,4 +1,4 @@
-import type { Task } from "../types/Task";
+import type { Task, TaskPriority } from "../types/Task";
 
 type indexTasksApiProps = {
   uri: string;
@@ -57,5 +57,24 @@ export async function toggleTaskCompletion(id: string): Promise<Task> {
   return indexTaskApi({
     uri: `/tasks/${encodeURIComponent(id)}/toggle`,
     method: "PATCH",
+  });
+}
+
+export type CreateTaskPayload = {
+  title: string;
+  description: string;
+  priority: TaskPriority;
+};
+
+export async function createTask(
+  task: CreateTaskPayload,
+): Promise<{ data: Task }> {
+  return indexTaskApi({
+    uri: "/tasks",
+    method: "POST",
+    body: {
+      ...task,
+      completed: false,
+    },
   });
 }

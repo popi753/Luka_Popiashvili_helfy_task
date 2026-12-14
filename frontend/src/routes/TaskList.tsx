@@ -1,43 +1,29 @@
-import { useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getTasks } from "../services";
 import TaskCard from "../components/TaskCard";
-import FilterButton from "../components/FilterButton";
-
-type TaskFilter = "all" | "completed" | "pending";
+import Modal from "../components/Modal";
+import PrimaryButton from "../components/PrimaryButton";
+import FilterTab from "../components/FilterTab";
+import useTaskList from "../hooks/useTaskList";
 
 import "../styles/taskList.css";
 
 export default function TaskList() {
-  const { data, isLoading, error, status } = useQuery({
-    queryKey: ["taskList"],
-    queryFn: getTasks,
-    retry: false,
-  });
-
-  const [filter, setFilter] = useState<TaskFilter>("all");
-
-  const completedCount = useMemo(() => {
-    return data?.tasks?.filter((task) => task.completed).length;
-  }, [data]);
-
-  const pendingCount = useMemo(() => {
-    if (data?.tasks?.length && completedCount) {
-      return data?.tasks?.length - completedCount;
-    }
-  }, [completedCount, data?.tasks?.length]);
-
-  const visibleTasks = useMemo(() => {
-    return data?.tasks?.filter((task) => {
-      if (filter === "completed") {
-        return task.completed;
-      }
-      if (filter === "pending") {
-        return !task.completed;
-      }
-      return true;
-    });
-  }, [data?.tasks, filter]);
+  const {
+    data,
+    isLoading,
+    error,
+    status,
+    filter,
+    setFilter,
+    isCreateModalOpen,
+    handleOpenModal,
+    handleCloseModal,
+    handleCreateTask,
+    isCreating,
+    createError,
+    completedCount,
+    pendingCount,
+    visibleTasks,
+  } = useTaskList();
 
   return (
     <main className="task-page">
@@ -53,6 +39,14 @@ export default function TaskList() {
                 Showing {data?.tasks?.length} of {data?.tasks?.length}
               </span>
             )}
+
+            <PrimaryButton
+              onClick={handleOpenModal}
+              className="task-create-trigger"
+            >
+              <span aria-hidden="true">+</span>
+              New task
+            </PrimaryButton>
           </div>
         </header>
 
@@ -85,6 +79,18 @@ export default function TaskList() {
             </ul>
           ))}
       </section>
+
+      <Modal
+        isOpen={isCreateModalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleCreateTask}
+        isSubmitting={isCreating}
+        error={
+          createError
+            ? "An unexpected error occurred. Please try again later."
+            : null
+        }
+      />
     </main>
   );
 }

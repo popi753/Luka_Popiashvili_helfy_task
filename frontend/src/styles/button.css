@@ -54,3 +54,30 @@
 .toggle-btn.is-complete:hover:not(:disabled) {
   background: var(--code-bg);
 }
+
+.task-create-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 1rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.task-create-trigger:hover {
+  background: color-mix(in srgb, var(--accent) 84%, #000);
+  transform: translateY(-1px);
+}
+
+.task-create-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
