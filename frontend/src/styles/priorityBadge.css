@@ -1,0 +1,31 @@
+.task-priority-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--code-bg);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.task-priority-badge--high {
+  color: #b42318;
+  border-color: #fecdca;
+  background: #fef3f2;
+}
+
+.task-priority-badge--medium {
+  color: #b54708;
+  border-color: #fedf89;
+  background: #fffaeb;
+}
+
+.task-priority-badge--low {
+  color: #027a48;
+  border-color: #abefc6;
+  background: #ecfdf3;
+}

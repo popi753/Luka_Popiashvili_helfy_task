@@ -1,0 +1,121 @@
+.task-card_item {
+  list-style: none;
+  flex: 0 0 250px;
+}
+
+.task-card {
+ cursor: pointer;
+    position: relative;
+    display: flex;
+    height: 320px;
+    width: 250px;
+    min-width: 250px;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: 
+color-mix(in srgb, var(--bg) 94%, var(--accent) 6%);
+    box-shadow: 0 12px 30px rgba(30, 20, 45, 0.06);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: 0 1rem 2.25rem rgba(30, 20, 45, 0.11);
+}
+
+.task-card_link {
+ display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+}
+
+.task-card_link:focus-visible,
+.task-detail_back:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.task-card_top,
+.task-card_footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.task-card_number {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.task-card_content {
+  margin: 2rem 0 1.5rem;
+
+  * {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.task-card_content h2 {
+  margin: 0 0 10px;
+  color: var(--text-h);
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.task-card_content p {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.task-card_footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.task-card_arrow {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--accent-bg);
+  font-size: 1rem;
+}
+
+@media (max-width: 560px) {
+  .task-page {
+    padding-inline: 16px;
+  }
+
+  .task-results_heading {
+    align-items: flex-start;
+  }
+
+  .task-card {
+    min-height: 230px;
+  }
+}
