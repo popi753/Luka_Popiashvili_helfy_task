@@ -1,0 +1,40 @@
+.primary-btn {
+  cursor: pointer;
+
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+
+  transition: all 200ms ease;
+}
+
+.delete-btn {
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  background: #fff7f7;
+}
+
+.delete-btn:hover:not(:disabled) {
+  border-color: #fca5a5;
+  background: #fee2e2;
+}
+
+.delete-btn:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 3px;
+}
+
+.delete-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.delete-btn-error {
+  margin-top: 1.5rem;
+  color: #b91c1c;
+  font-size: 1rem;
+}

@@ -1,18 +1,13 @@
-import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router";
-import { getTask } from "../services";
+import { Link } from "react-router";
 import PriorityBadge from "../components/PriorityBadge";
+import PrimaryButton from "../components/PrimaryButton";
+import useTaskPage from "../hooks/useTaskPage";
 
-import "../styles/taskPage.css"
+import "../styles/taskPage.css";
 
 export default function TaskPage() {
-  const { id } = useParams();
-
-  const { data, isLoading, error } = useQuery({
-    queryKey: ["taskList"],
-    queryFn: () => getTask(id ?? ""),
-    retry: false,
-  });
+  const { data, isLoading, error, deleteError, isDeleting, handleDelete } =
+    useTaskPage();
 
   return (
     <main className="task-page">
@@ -60,6 +55,22 @@ export default function TaskPage() {
                 <dd>{data.task.completed ? "Done" : "Pending"}</dd>
               </div>
             </dl>
+
+            {deleteError && (
+              <div className="task-detail_delete-error" role="alert">
+                An unexpected error occurred. Please try again later.
+              </div>
+            )}
+
+            <div className="task-detail_actions">
+              <PrimaryButton
+                className="delete-btn"
+                onClick={handleDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? "Deleting…" : "Delete task"}
+              </PrimaryButton>
+            </div>
           </article>
         ) : null}
       </section>

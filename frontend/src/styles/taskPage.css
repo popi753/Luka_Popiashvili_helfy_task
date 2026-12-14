@@ -10,7 +10,7 @@
   gap: 10px;
   margin-bottom: 24px;
   color: var(--text);
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   transition: color 160ms ease;
@@ -21,18 +21,18 @@
 }
 
 .task-detail_back span {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .task-detail_message {
-  padding: 28px;
+  padding: 1.75rem;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 1rem;
   background: var(--bg);
 }
 
 .task-detail_card {
-  padding: clamp(24px, 5vw, 48px);
+  padding: clamp(1.5rem, 5vw, 3rem);
   border: 1px solid var(--border);
   border-radius: 24px;
   background: color-mix(in srgb, var(--bg) 94%, var(--accent) 6%);
@@ -43,13 +43,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
 }
 
 .task-detail_eyebrow {
   color: var(--accent);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -59,25 +59,25 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .task-card_status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 10rem;
   color: var(--text);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .task-card_status-dot {
-  width: 7px;
-  height: 7px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: #f59e0b;
 }
@@ -93,17 +93,17 @@
 }
 
 .task-detail-title {
-  margin: 0 0 16px;
-  font-size: clamp(32px, 5vw, 48px);
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.15;
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
 
 .task-detail_description {
-  max-width: 62ch;
+  max-width: 80%;
   color: var(--text);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.75;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -112,25 +112,34 @@
 .task-detail_meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 32px;
-  margin: 40px 0 0;
-  padding-top: 24px;
+  gap: 2rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
 
 .task-detail_meta div {
-  min-width: 100px;
+  min-width: 6rem;
 }
 
 .task-detail_meta dt {
-  margin-bottom: 6px;
+  margin-bottom: 0.5rem;
   color: var(--text);
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .task-detail_meta dd {
   margin: 0;
   color: var(--text-h);
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 650;
+}
+
+.task-detail_actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
