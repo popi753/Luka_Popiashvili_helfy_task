@@ -72,8 +72,13 @@ taskRouter.get("/tasks", (req, res) => {
 // ● PUT /api/tasks/:id - Update a task
 taskRouter.post("/tasks", validateTask, (req, res) => {
     const { title, description, priority } = req.body;
+    const dbLength = db.length;
+    let id = dbLength + 1;
+    while (db.findIndex(task => task.id === id)) {
+        id = Math.floor(Math.random() * 1000000) + dbLength;
+    }
     const newTask = {
-        id: db.length + 1,
+        id: id,
         title,
         description,
         completed: false,
