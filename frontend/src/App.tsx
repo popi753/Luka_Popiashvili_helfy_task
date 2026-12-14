@@ -1,12 +1,22 @@
-import './App.css'
+import "./styles/App.css";
+import { Link, Route, Routes } from "react-router";
+import TaskList from "./routes/TaskList";
 
-function App() {
+export default function App() {
 
   return (
-    <>
-      task manager
-    </>
-  )
-}
+    <Routes>
+      <Route path="/" element={<TaskList />} />
 
-export default App
+      <Route
+        path="*"
+        element={
+          <>
+            <h1>404: Page Not Found</h1>
+            <Link to={"/"}>get back to Tasks</Link>
+          </>
+        }
+      />
+    </Routes>
+  );
+}
