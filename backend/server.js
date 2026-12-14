@@ -6,6 +6,8 @@ const cors = require("cors");
 const app = express();
 const port = 4000
 
+const taskRouter = require("./routes/taskRoute.js");
+
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -24,6 +26,8 @@ app.use(
 app.get("/",(req,res)=>{
     res.status(200).json({success: true})
 });
+
+app.use("/api", taskRouter);
 
 app.listen(port, () => {
   console.log(`task-manager backend is listening on port ${port}`)
